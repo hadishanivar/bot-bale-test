@@ -47,6 +47,8 @@ class TestModuleStructure(unittest.TestCase):
         self.assertIn('<app string="بله" name="bale_settings">', settings_view)
         self.assertIn('<list string="صف پیام‌های بله">', message_view)
         self.assertIn('<field name="view_mode">list,form</field>', message_view)
+        self.assertIn('<group>', message_view)
+        self.assertNotIn('<group expand="0" string="گروه‌بندی">', message_view)
         self.assertNotIn('api.returns', mail_thread)
         self.assertIn('outgoing_email_to=False', mail_thread)
         self.assertIn('incoming_email_to=False', mail_thread)
