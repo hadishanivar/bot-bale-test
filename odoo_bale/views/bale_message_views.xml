@@ -73,7 +73,7 @@
                         domain="[('state', '=', 'sent')]"/>
                 <filter name="failed" string="خطای نهایی"
                         domain="[('state', '=', 'failed')]"/>
-                <group expand="0" string="گروه‌بندی">
+                <group>
                     <filter name="group_state" string="وضعیت"
                             context="{'group_by': 'state'}"/>
                     <filter name="group_model" string="مدل"
