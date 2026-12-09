@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bale_root"
+              name="بله"
+              groups="base.group_system"
+              sequence="90"/>
+    <menuitem id="menu_bale_messages"
+              name="صف پیام‌ها"
+              parent="menu_bale_root"
+              action="action_bale_messages"
+              groups="base.group_system"
+              sequence="10"/>
+</odoo>

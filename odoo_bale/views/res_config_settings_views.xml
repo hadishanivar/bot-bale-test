@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_bale" model="ir.ui.view">
+        <field name="name">res.config.settings.form.bale</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="بله" name="bale_settings">
+                    <block title="اتصال ربات بله" name="bale_connection_settings">
+                        <setting id="bale_enabled_setting"
+                                 string="فعال‌سازی ارسال به بله"
+                                 help="پیام‌های Chatter سندات به گروه بله ارسال می‌شوند.">
+                            <field name="bale_enabled"/>
+                        </setting>
+                        <setting id="bale_token_setting" string="توکن ربات بله">
+                            <field name="bale_bot_token" password="True" placeholder="123456789:..."/>
+                        </setting>
+                        <setting id="bale_chat_id_setting" string="شناسه گروه / کانال بله">
+                            <field name="bale_chat_id"/>
+                        </setting>
+                        <setting id="bale_notes_setting"
+                                 string="ارسال یادداشت‌های داخلی"
+                                 help="یادداشت‌های داخلی Odoo و پیام‌های پیگیری تغییرات نیز ارسال شوند.">
+                            <field name="bale_send_notes"/>
+                        </setting>
+                        <setting id="bale_skip_bot_setting"
+                                 string="نادیده‌گرفتن پیام‌های ربات Odoo"
+                                 help="از ایجاد حلقه ارسال برای پیام‌های ساخته‌شده توسط OdooBot جلوگیری می‌کند.">
+                            <field name="bale_skip_odoo_bot"/>
+                        </setting>
+                        <setting id="bale_actions_setting"
+                                 string="راه‌اندازی"
+                                 help="ربات را از BotFather بسازید، به گروه «فرتاده» اضافه کنید و در گروه یک پیام ارسال کنید. ابتدا توکن را ذخیره کنید، سپس شناسه گروه را دریافت کنید.">
+                            <div>
+                                <button name="action_bale_get_chat_id"
+                                        type="object"
+                                        string="دریافت شناسه گروه (پس از ذخیره)"
+                                        class="btn-secondary"/>
+                                <button name="action_bale_test_connection"
+                                        type="object"
+                                        string="تست ارسال پیام"
+                                        class="btn-primary"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_bale_test_connection" model="ir.actions.server">
+        <field name="name">تست اتصال بله</field>
+        <field name="model_id" ref="base.model_res_config_settings"/>
+        <field name="state">code</field>
+        <field name="code">env['res.config.settings'].action_bale_test_connection()</field>
+    </record>
+</odoo>
